@@ -15,12 +15,16 @@ description: Use only when the user explicitly invokes $prd-from-chat to generat
 - 未显式调用时，不主动建议生成或更新 PRD。
 - 上传文件、出现功能决策或用户说“确认”都不能单独触发本 Skill。
 
-## 必须读取的参考
+## 按模式读取参考
 
-执行任何模式前：
+先识别模式，再加载必要参考：
 
-1. 完整读取 [references/prd-template.md](references/prd-template.md)，选择基础结构和适用的条件扩展。
-2. 完整读取 [references/review-checklist.md](references/review-checklist.md)，在交付前执行审查。
+- 首次生成或结构重整：读取 [references/prd-template.md](references/prd-template.md) 的基础结构和适用扩展；不加载不适用的扩展。
+- 增量/局部更新：以现有 PRD 为基线，仅在新增结构需要时查模板相应部分。
+- 生成、更新、回滚或审查：使用 [references/review-checklist.md](references/review-checklist.md) 的适用检查；首次生成、整体重整和明确要求全面审查时覆盖完整适用范围，局部修改检查变更及必要依赖。
+- 原样导出：只读取目标原文并校验输出一致性，不加载创作模板或完整审查清单。
+
+未变化且仍适用的已读参考和验证结果可复用；最终修改内容必须在交付前核对。
 
 ## 模式识别
 
@@ -103,7 +107,7 @@ description: Use only when the user explicitly invokes $prd-from-chat to generat
 6. 默认保留旧版本。源目录可写时，在同目录生成下一版本文件；不可写时，输出到宿主规定的用户交付目录并说明原文件未改变。
 7. 只有用户明确要求覆盖时才原地覆盖，并先说明覆盖会失去精确历史回滚能力。
 8. 在版本记录顶部新增一行，列出新增、修改、废止和仍待确认内容。
-9. 执行完整审查后交付，并给出精简 diff 和剩余不确定性。
+9. 对变更及受影响的决策、引用和验收项合并执行一次审查，并比较基线排除无关漂移；跨章节重整或新证据表明影响扩大时扩大检查。交付精简 diff 和剩余不确定性。
 
 现有文件没有可解析版本时，将它视为未版本化基线，下一份保存为 `v1`，不得擅自改写原文件。
 
@@ -113,7 +117,7 @@ description: Use only when the user explicitly invokes $prd-from-chat to generat
 
 ### 审查与修复
 
-- 用户只要求“审查”时，执行清单并报告问题，不写文件。
+- 用户只要求“审查”时，按指定范围执行清单并报告问题，不写文件；未限定范围的整体审查覆盖全部适用项。
 - 用户要求“审查并修复”时，以修复后的内容生成下一版本，不覆盖原文件。
 - 无法验证的技术信息降级为待确认或“未检查代码”，不得用更流畅的措辞掩盖证据缺口。
 
